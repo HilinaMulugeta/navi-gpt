@@ -1,0 +1,25 @@
+databases:
+  - name: navi-gpt-db
+    plan: free
+    databaseName: navigpt
+    user: navigpt
+
+services:
+  - type: web
+    name: navi-gpt-api
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: navi-gpt-db
+          property: connectionString
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
